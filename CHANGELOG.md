@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Fix a startup error introduced in 0.2.0 that prevented the integration from loading (`config_entry_only_config_validation` does not exist in Home Assistant).
+- Add a test that loads the integration in a real Home Assistant test instance, and run all tests and hassfest on every pull request.
+
 ## 0.2.0
 
 - Add a bundled dashboard card (`custom:headscale-monitor-card`) with automatic node discovery and a visual editor, including include and exclude lists.
