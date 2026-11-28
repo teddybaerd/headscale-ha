@@ -2,6 +2,51 @@
 
 Experimental, read-only custom integration for a self-hosted Headscale control server. It is a separate integration; it does not replace the official Tailscale integration. The REST model is based on Headscale 0.29.4. Basic polling and entity creation have been checked against a live Headscale installation; further testing is needed.
 
+## Installation
+
+### Requirements
+
+- Home Assistant 2026.7 or later
+- A Headscale server reachable via HTTPS, and a Headscale API key
+- A GitHub account: the Home Assistant Marketplace needs it to add custom repositories
+
+### 1. Add the repository
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=teddybaerd&repository=headscale-ha&category=integration)
+
+Click the button, choose your Home Assistant instance and confirm. Or add it manually:
+
+- **Home Assistant 2026.11 or later:** open **Settings → Marketplace**, select **Add from link**, enter `https://github.com/teddybaerd/headscale-ha` and select **Add**. Connect GitHub if asked.
+- **Home Assistant 2026.10 or earlier (HACS):** open **HACS → ⋮ → Custom repositories**, enter the same URL, choose the type **Integration** and select **Add**.
+
+### 2. Install and restart
+
+Open **Headscale Monitor** in the Marketplace (or HACS), install it (HACS: **Download**) and restart Home Assistant.
+
+### 3. Create an API key
+
+On the Headscale host (adjust the container name if yours differs):
+
+```bash
+sudo docker exec headscale headscale apikeys create
+```
+
+Copy the key right away; Headscale shows it only once. Keys expire after 90 days by default (change it with `--expiration`, for example `--expiration 365d`; shorter is safer), so note the date. When authentication fails, Home Assistant starts a reauthentication flow. Do not paste keys into GitHub issues or chats.
+
+### 4. Set up the integration
+
+[![Open your Home Assistant instance and start setting up Headscale Monitor.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=headscale_monitor)
+
+Click the button, or open **Settings → Devices & services → Add integration** and search for **Headscale Monitor**. Enter the origin URL without a path (for example `https://headscale.example.com`) and the API key.
+
+### 5. Add the dashboard card (optional)
+
+Reload the browser (companion app: reload or reset the frontend cache). Edit a dashboard, choose **Add card** and pick **Headscale Monitor**. See [Dashboard card](#dashboard-card) for the options.
+
+### Manual installation
+
+Instead of steps 1 and 2, copy `custom_components/headscale_monitor` into the `custom_components` folder of your Home Assistant configuration directory and restart. Updates are then manual too.
+
 ## Devices and entities
 
 For each node: connection to control server, IP address, last seen, key expiry, and counts of advertised, approved and subnet/exit routes. The subnet/exit routes list includes default routes (0.0.0.0/0 and ::/0). The route lists and additional IP addresses are entity attributes. New nodes are discovered during polling; removed nodes become unavailable and can be deleted manually together with their entities. A connection to the control server does not establish peer-to-peer reachability. Approved routes are not necessarily currently advertised or working. The node's expiry field is displayed as a timestamp; if Headscale supplies no usable timestamp it is unknown. This is the node expiry, not the API key expiry. Last seen is supplied by Headscale and may remain old while a node is online; it is not a live heartbeat. Tailscale cloud-specific update and network diagnostics are not available.
@@ -35,15 +80,6 @@ The header status reflects only the nodes shown on the card (the routers, if any
 After removing an old node in Headscale/Headplane, open its device page in Home Assistant and choose **Delete** in the device menu. Home Assistant removes the local device and its associated entities. Before deletion, the integration makes a fresh, read-only request to Headscale to confirm that the node ID is absent. Nodes still registered in Headscale (including offline nodes), the Headscale hub, and devices whose absence cannot be verified because of an API/authentication error cannot be deleted. Nothing is deleted from Headscale by this action. No automatic cleanup is performed.
 
 After updating, restart Home Assistant to load the removal support and bundled brand images. If the old placeholder persists, refresh the browser.
-
-## Requirements and installation
-
-- Home Assistant 2026.7 or later, HTTPS access to Headscale, and a Headscale API key.
-- Install using HACS as a custom repository of type Integration ; restart Home Assistant, then add **Headscale Monitor** in Settings → Devices & services.
-- Alternatively copy `custom_components/headscale_monitor` into the matching Home Assistant configuration directory and restart.
-- Enter the origin URL (for example `https://headscale.example.com`) and a dedicated API key in the Home Assistant configuration flow. Do not paste keys into GitHub issues or chat.
-
-Create a dedicated key on the Headscale host with `sudo docker exec headscale headscale apikeys create`. Follow your Headscale version's instructions for expiry and revocation. When authentication fails, Home Assistant starts a reauthentication flow.
 
 ## Security
 
