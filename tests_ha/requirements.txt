@@ -1,0 +1,4 @@
+# Pinned together: the plugin fixes the Home Assistant version (2026.10.4),
+# and the frontend must match that release.
+pytest-homeassistant-custom-component==0.13.375
+home-assistant-frontend==20260930.5

@@ -1,0 +1,55 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 4 * * 1"  # weekly, to notice incompatible Home Assistant releases
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: home-assistant/actions/hassfest@master
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Install Home Assistant test dependencies
+        run: pip install -r tests_ha/requirements.txt
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Set up the integration in Home Assistant
+        run: python -m pytest -v
+
+  latest-home-assistant:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Install the latest Home Assistant
+        run: pip install homeassistant home-assistant-frontend
+      - name: Import every module of the integration
+        run: |
+          python - <<'PY'
+          import importlib, pathlib
+          root = pathlib.Path("custom_components/headscale_monitor")
+          for path in sorted(root.glob("*.py")):
+              name = "custom_components.headscale_monitor"
+              if path.stem != "__init__":
+                  name += f".{path.stem}"
+              importlib.import_module(name)
+              print("imported", name)
+          PY

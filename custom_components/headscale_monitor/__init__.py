@@ -9,7 +9,7 @@ from .const import CONF_API_KEY, CONF_URL, DOMAIN
 from .coordinator import HeadscaleCoordinator
 
 PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR]
-CONFIG_SCHEMA = cv.config_entry_only_config_validation(DOMAIN)
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
 async def async_setup(hass, config):
