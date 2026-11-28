@@ -1,13 +1,21 @@
 """Headscale Monitor: a read-only Home Assistant integration."""
 from homeassistant.const import Platform
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
-from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import config_validation as cv, device_registry as dr
 
 from .api import HeadscaleClient, HeadscaleError
+from .card import async_register_card
 from .const import CONF_API_KEY, CONF_URL, DOMAIN
 from .coordinator import HeadscaleCoordinator
 
 PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR]
+CONFIG_SCHEMA = cv.config_entry_only_config_validation(DOMAIN)
+
+
+async def async_setup(hass, config):
+    """Register the dashboard card once, independent of the number of servers."""
+    await async_register_card(hass)
+    return True
 
 
 async def async_setup_entry(hass, entry):
