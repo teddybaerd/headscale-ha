@@ -1,10 +1,17 @@
 {
   "domain": "headscale_monitor",
   "name": "Headscale Monitor",
-  "version": "0.1.2",
+  "codeowners": [
+    "@teddybaerd"
+  ],
   "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http"
+  ],
   "documentation": "https://github.com/teddybaerd/headscale-ha",
-  "issue_tracker": "https://github.com/teddybaerd/headscale-ha/issues",
   "iot_class": "cloud_polling",
-  "requirements": []
+  "issue_tracker": "https://github.com/teddybaerd/headscale-ha/issues",
+  "requirements": [],
+  "version": "0.2.0"
 }

@@ -6,6 +6,30 @@ Experimental, read-only custom integration for a self-hosted Headscale control s
 
 For each node: connection to control server, IP address, last seen, key expiry, and counts of advertised, approved and subnet/exit routes. The subnet/exit routes list includes default routes (0.0.0.0/0 and ::/0). The route lists and additional IP addresses are entity attributes. New nodes are discovered during polling; removed nodes become unavailable and can be deleted manually together with their entities. A connection to the control server does not establish peer-to-peer reachability. Approved routes are not necessarily currently advertised or working. The node's expiry field is displayed as a timestamp; if Headscale supplies no usable timestamp it is unknown. This is the node expiry, not the API key expiry. Last seen is supplied by Headscale and may remain old while a node is online; it is not a live heartbeat. Tailscale cloud-specific update and network diagnostics are not available.
 
+## Dashboard card
+
+The integration ships its own card, no extra HACS download or resource entry needed. After installing or updating, restart Home Assistant and reload the browser (in the companion app: reload or reset the frontend cache). Then edit a dashboard, choose **Add card** and pick **Headscale Monitor**. Nothing is added to your dashboards automatically.
+
+```yaml
+type: custom:headscale-monitor-card
+```
+
+The card finds all nodes itself, groups those with routes as routers/exit nodes, and warns about advertised but unapproved routes and keys that expire soon. Everything can be set in the visual editor:
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `title` | `Headscale` | Card title |
+| `config_entry` | all | Restrict to one Headscale server |
+| `only_devices` | all | Show only these nodes; new nodes then do not appear automatically |
+| `hidden_devices` | none | Hide these nodes |
+| `router_devices` | automatic | Treat exactly these nodes as routers |
+| `device_order` | by name | Show these nodes first |
+| `expiry_warning_days` | `14` | Warn this many days before a node key expires |
+| `animation` | `true` | Animated header (off with reduced motion) |
+| `show_note` | `true` | Explanation below the nodes |
+
+The header status reflects only the nodes shown on the card (the routers, if any). Node names follow the device names in Home Assistant. Disabled devices and disabled entities are not shown or read. Automatic router detection and the unapproved-route warning need both route sensors (advertised and approved); without them set `router_devices` manually. If a node without a known role is not online, the header reports an incomplete status. Labels are available in German and English.
+
 ## Removing old devices
 
 After removing an old node in Headscale/Headplane, open its device page in Home Assistant and choose **Delete** in the device menu. Home Assistant removes the local device and its associated entities. Before deletion, the integration makes a fresh, read-only request to Headscale to confirm that the node ID is absent. Nodes still registered in Headscale (including offline nodes), the Headscale hub, and devices whose absence cannot be verified because of an API/authentication error cannot be deleted. Nothing is deleted from Headscale by this action. No automatic cleanup is performed.

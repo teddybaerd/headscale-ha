@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- Add a bundled dashboard card (`custom:headscale-monitor-card`) with automatic node discovery and a visual editor, including include and exclude lists.
+- Warn on the card about unapproved routes and expiring node keys.
+- Load the card automatically; restart Home Assistant and reload the browser after updating.
+
 ## 0.1.2
 
 - Allow deleting obsolete node devices and all associated entities from Home Assistant.
