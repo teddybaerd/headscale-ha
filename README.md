@@ -39,9 +39,9 @@ Copy the key right away; Headscale shows it only once. Keys expire after 90 days
 
 Click the button, or open **Settings → Devices & services → Add integration** and search for **Headscale Monitor**. Enter the origin URL without a path (for example `https://headscale.example.com`) and the API key.
 
-### 5. Add the dashboard card (optional)
+### 5. Add a dashboard card (optional)
 
-Reload the browser (companion app: reload or reset the frontend cache). Edit a dashboard, choose **Add card** and pick **Headscale Monitor**. See [Dashboard card](#dashboard-card) for the options.
+The integration has no built-in card. See [Dashboard card](#dashboard-card).
 
 ### Manual installation
 
@@ -53,29 +53,9 @@ For each node: connection to control server, IP address, last seen, key expiry, 
 
 ## Dashboard card
 
-> **Companion card:** [Headscale Tunnel Card](https://github.com/teddybaerd/ha-headscale-card) draws the active connections as an illustrated plan. It is installed separately from its own repository.
+Install the [Headscale Tunnel Card](https://github.com/teddybaerd/ha-headscale-card) from its own repository. It draws the active connections as an illustrated plan and finds the sensors automatically.
 
-The integration ships its own card, no extra HACS download or resource entry needed. After installing or updating, restart Home Assistant and reload the browser (in the companion app: reload or reset the frontend cache). Then edit a dashboard, choose **Add card** and pick **Headscale Monitor**. Nothing is added to your dashboards automatically.
-
-```yaml
-type: custom:headscale-monitor-card
-```
-
-The card finds all nodes itself, groups those with routes as routers/exit nodes, and warns about advertised but unapproved routes and keys that expire soon. Everything can be set in the visual editor:
-
-| Option | Default | Meaning |
-| --- | --- | --- |
-| `title` | `Headscale` | Card title |
-| `config_entry` | all | Restrict to one Headscale server |
-| `only_devices` | all | Show only these nodes; new nodes then do not appear automatically |
-| `hidden_devices` | none | Hide these nodes |
-| `router_devices` | automatic | Treat exactly these nodes as routers |
-| `device_order` | by name | Show these nodes first |
-| `expiry_warning_days` | `14` | Warn this many days before a node key expires |
-| `animation` | `true` | Animated header (off with reduced motion) |
-| `show_note` | `true` | Explanation below the nodes |
-
-The header status reflects only the nodes shown on the card (the routers, if any). Node names follow the device names in Home Assistant. Disabled devices and disabled entities are not shown or read. Automatic router detection and the unapproved-route warning need both route sensors (advertised and approved); without them set `router_devices` manually. If a node without a known role is not online, the header reports an incomplete status. Labels are available in German and English.
+Versions up to 0.2.1 shipped a card of their own (`custom:headscale-monitor-card`). It was removed in 0.3.0; replace it on your dashboards with `custom:headscale-tunnel-card`.
 
 ## Removing old devices
 

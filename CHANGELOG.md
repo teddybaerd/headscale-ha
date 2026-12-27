@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- **Breaking:** remove the bundled dashboard card (`custom:headscale-monitor-card`). Use the separate [Headscale Tunnel Card](https://github.com/teddybaerd/ha-headscale-card) instead.
+
 ## 0.2.1
 
 - Fix a startup error introduced in 0.2.0 that prevented the integration from loading (`config_entry_only_config_validation` does not exist in Home Assistant).
