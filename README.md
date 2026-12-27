@@ -53,6 +53,8 @@ For each node: connection to control server, IP address, last seen, key expiry, 
 
 ## Dashboard card
 
+> **Companion card:** [Headscale Tunnel Card](https://github.com/teddybaerd/ha-headscale-card) draws the active connections as an illustrated plan. It is installed separately from its own repository.
+
 The integration ships its own card, no extra HACS download or resource entry needed. After installing or updating, restart Home Assistant and reload the browser (in the companion app: reload or reset the frontend cache). Then edit a dashboard, choose **Add card** and pick **Headscale Monitor**. Nothing is added to your dashboards automatically.
 
 ```yaml
